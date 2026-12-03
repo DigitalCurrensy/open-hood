@@ -1,0 +1,23 @@
+{
+  "lane": "W15",
+  "repo": "DigitalCurrensy/open-hood",
+  "verdict": "VERCEL_FAIL_LINE_UNKNOWN",
+  "preexisting": false,
+  "product_code_patched": false,
+  "failing_context": "Vercel",
+  "pr": 18,
+  "head": "c7d7787e62c0a3556885283cd713e26ab0ea8730",
+  "parent": "d8f185c44ba98abd4341cf9a37beb42c4defcdd5",
+  "parent_vercel": "success",
+  "head_vercel": "failure",
+  "actions_check_run": 47065502195,
+  "actions_check_conclusion": "success",
+  "vercel_deployment": "dpl_GnkshA8wFQPZPmR3Uer4aziRXH4z",
+  "failing_line": null,
+  "wave1_paths_not_edited": [
+    "dci-wiring/pay/fixtures/payment-intent.json",
+    "dci-wiring/pay/payment-intents.mjs",
+    "dci-wiring/pay/payment-intents.test.mjs",
+    "dci-wiring/pay/s3b-text-scan.test.mjs"
+  ]
+}
