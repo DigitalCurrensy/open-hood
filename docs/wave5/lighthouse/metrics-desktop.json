@@ -1,0 +1,12 @@
+{
+  "form_factor": "desktop",
+  "source": "Parsed from the loopback Lighthouse 13.7.0 raw run, then the raw file was not committed.",
+  "weighted_metrics": {
+    "first-contentful-paint": { "score": 1, "display": "0.3 s" },
+    "speed-index": { "score": 1, "display": "0.3 s" },
+    "largest-contentful-paint": { "score": 1, "display": "0.3 s" },
+    "total-blocking-time": { "score": 1, "display": "0 ms" },
+    "cumulative-layout-shift": { "score": 1, "display": "0.004" }
+  },
+  "interactive": { "score": 1, "display": "0.3 s" }
+}
