@@ -1,0 +1,13 @@
+{
+  "form_factor": "mobile",
+  "source": "Parsed from the loopback Lighthouse 13.7.0 raw run, then the raw file was not committed.",
+  "weighted_metrics": {
+    "first-contentful-paint": { "score": 1, "display": "0.9 s" },
+    "speed-index": { "score": 1, "display": "1.0 s" },
+    "largest-contentful-paint": { "score": 1, "display": "0.9 s" },
+    "total-blocking-time": { "score": 0.81, "display": "280 ms" },
+    "cumulative-layout-shift": { "score": 0.42, "display": "0.285" }
+  },
+  "interactive": { "score": 0.88, "display": "3.9 s" },
+  "weight_note": "ARCHIE check, not a second Lighthouse run. Published category weights used here are FCP 10, SI 10, LCP 25, TBT 30, CLS 25. 0.10*1 + 0.10*1 + 0.25*1 + 0.30*0.81 + 0.25*0.42 = 0.798, which rounds to the category score 80."
+}

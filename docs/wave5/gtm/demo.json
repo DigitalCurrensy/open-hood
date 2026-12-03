@@ -1,0 +1,35 @@
+{
+  "name": "Open Hood loopback demo",
+  "host": "127.0.0.1",
+  "url": "http://127.0.0.1:34026/",
+  "deploy": false,
+  "source_fix": false,
+  "payout_rail": false,
+  "earn": false,
+  "token": false,
+  "public_launch": false,
+  "demo_vin": "1HGCM82633A004352",
+  "note": "Loopback only. This JSON must not turn on a deploy or a source fix. The public site named in README is not this wave's target.",
+  "steps": [
+    {
+      "path": "/",
+      "say": "Open the loopback home after next start on 127.0.0.1. Use the demo 2003 Honda Accord control if it is on the page."
+    },
+    {
+      "path": "/",
+      "say": "Confirm oil 5W-20 and engine 3.0L for VIN 1HGCM82633A004352. Do not invent a different spec."
+    },
+    {
+      "path": "/#ask",
+      "say": "In Ask, type: They quoted $89 for a cabin filter. Copy the three lines. No model bill is required."
+    },
+    {
+      "path": "/quote",
+      "say": "Ticket pastes an estimate. It does not charge a card and it does not book a shop."
+    },
+    {
+      "path": "/mechanic-mode",
+      "say": "Script shows the lines to say at the window. Stop there. No payout, no token, no deploy."
+    }
+  ]
+}

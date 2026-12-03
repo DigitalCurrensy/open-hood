@@ -1,0 +1,32 @@
+{
+  "root": ".",
+  "apps_native": true,
+  "paths": [
+    "apps/native/.env.example",
+    "apps/native/.gitignore",
+    "apps/native/App.tsx",
+    "apps/native/README.md",
+    "apps/native/app.json",
+    "apps/native/assets",
+    "apps/native/babel.config.js",
+    "apps/native/eas.json",
+    "apps/native/expo-env.d.ts",
+    "apps/native/index.js",
+    "apps/native/package.json",
+    "apps/native/src",
+    "apps/native/tsconfig.json"
+  ],
+  "scripts": {
+    "start": "expo start --dev-client",
+    "ios": "expo run:ios",
+    "android": "expo run:android",
+    "prebuild": "expo prebuild",
+    "doctor": "expo-doctor"
+  },
+  "ios_dir": false,
+  "android_dir": false,
+  "built": false,
+  "build_status": "NOT RUN",
+  "build_reason": "apps/native scripts ios and android call expo run:ios and expo run:android. Those need an Apple or Google toolchain and a paid or signed account this host does not use. No new package was installed. Directories were not created.",
+  "name": "open-hood-native"
+}

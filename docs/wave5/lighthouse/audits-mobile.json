@@ -1,0 +1,123 @@
+{
+  "form_factor": "mobile",
+  "category_score": 80,
+  "audits": [
+    {
+      "id": "cls-culprits-insight",
+      "title": "Layout shift culprits",
+      "score": 0,
+      "weight": 0,
+      "group": "insights",
+      "displayValue": null,
+      "numericValue": null,
+      "numericUnit": null,
+      "nodes": []
+    },
+    {
+      "id": "layout-shifts",
+      "title": "Avoid large layout shifts",
+      "score": 0,
+      "weight": 0,
+      "group": "hidden",
+      "displayValue": "2 layout shifts found",
+      "numericValue": null,
+      "numericUnit": null,
+      "nodes": [
+        {
+          "snippet": "<footer class=\"no-print mt-auto border-t border-white/10\">"
+        },
+        {
+          "snippet": "<main id=\"main\" class=\"mx-auto flex w-full max-w-6xl flex-1 flex-col px-4 py-6 pb-28 sm:px-8 sm:p…\">"
+        }
+      ]
+    },
+    {
+      "id": "network-dependency-tree-insight",
+      "title": "Network dependency tree",
+      "score": 0,
+      "weight": 0,
+      "group": "insights",
+      "displayValue": null,
+      "numericValue": null,
+      "numericUnit": null,
+      "nodes": []
+    },
+    {
+      "id": "render-blocking-insight",
+      "title": "Render-blocking requests",
+      "score": 0,
+      "weight": 0,
+      "group": "insights",
+      "displayValue": "Est savings of 150 ms",
+      "numericValue": 146,
+      "numericUnit": "millisecond",
+      "nodes": []
+    },
+    {
+      "id": "max-potential-fid",
+      "title": "Max Potential First Input Delay",
+      "score": 0.29,
+      "weight": 0,
+      "group": "hidden",
+      "displayValue": "330 ms",
+      "numericValue": 328,
+      "numericUnit": "millisecond",
+      "nodes": []
+    },
+    {
+      "id": "cumulative-layout-shift",
+      "title": "Cumulative Layout Shift",
+      "score": 0.42,
+      "weight": 25,
+      "group": "metrics",
+      "displayValue": "0.285",
+      "numericValue": 0.28505332489107305,
+      "numericUnit": "unitless",
+      "nodes": []
+    },
+    {
+      "id": "legacy-javascript-insight",
+      "title": "Legacy JavaScript",
+      "score": 0.5,
+      "weight": 0,
+      "group": "insights",
+      "displayValue": "Est savings of 14 KiB",
+      "numericValue": 14051,
+      "numericUnit": "byte",
+      "nodes": []
+    },
+    {
+      "id": "unused-javascript",
+      "title": "Reduce unused JavaScript",
+      "score": 0.5,
+      "weight": 0,
+      "group": "diagnostics",
+      "displayValue": "Est savings of 26 KiB",
+      "numericValue": 0,
+      "numericUnit": "millisecond",
+      "nodes": []
+    },
+    {
+      "id": "total-blocking-time",
+      "title": "Total Blocking Time",
+      "score": 0.81,
+      "weight": 30,
+      "group": "metrics",
+      "displayValue": "280 ms",
+      "numericValue": 281,
+      "numericUnit": "millisecond",
+      "nodes": []
+    },
+    {
+      "id": "interactive",
+      "title": "Time to Interactive",
+      "score": 0.88,
+      "weight": 0,
+      "group": "hidden",
+      "displayValue": "3.9 s",
+      "numericValue": 3899.228,
+      "numericUnit": "millisecond",
+      "nodes": []
+    }
+  ]
+}

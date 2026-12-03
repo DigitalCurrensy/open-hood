@@ -1,0 +1,42 @@
+{
+  "form_factor": "mobile",
+  "category_score": 95,
+  "audits_under_1": [
+    {
+      "id": "label",
+      "title": "Form elements do not have associated labels",
+      "score": 0,
+      "weight": 10,
+      "group": "a11y-names-labels",
+      "displayValue": null,
+      "numericValue": null,
+      "numericUnit": null,
+      "nodes": [
+        {
+          "snippet": "<input id=\"_R_15qltlb_\" type=\"file\" accept=\"image/*\" class=\"sr-only\" tabindex=\"-1\">"
+        },
+        {
+          "snippet": "<input id=\"_R_15qltlbH1_\" type=\"file\" accept=\"image/*\" capture=\"environment\" class=\"sr-only\" tabindex=\"-1\">"
+        }
+      ]
+    },
+    {
+      "id": "label-content-name-mismatch",
+      "title": "Elements with visible text labels do not have matching accessible names.",
+      "score": 0,
+      "weight": 0,
+      "group": "hidden",
+      "displayValue": null,
+      "numericValue": null,
+      "numericUnit": null,
+      "nodes": [
+        {
+          "snippet": "<button type=\"button\" class=\"relative z-10 min-h-11 rounded-sm border border-white/20 px-4 py-2 font-mo…\" aria-label=\"Choose a photo from this device\">"
+        },
+        {
+          "snippet": "<button type=\"button\" class=\"relative z-10 min-h-11 rounded-sm border border-white/20 px-4 py-2 font-mo…\" aria-label=\"Use the camera\">"
+        }
+      ]
+    }
+  ]
+}
