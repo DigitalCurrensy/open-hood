@@ -1,0 +1,120 @@
+{
+  "label": "ARCHIE proposal",
+  "applied": false,
+  "source_freeze": "Do not fix. Founder said leave open-hood alone. No source edit.",
+  "founder_quote": "Do not fix. Founder said leave open-hood alone. No source edit.",
+  "note": "These rows are an ARCHIE proposal. They are not a founder decision and they are not applied.",
+  "measured_from": "docs/wave5/lighthouse/audits-mobile.json",
+  "items": [
+    {
+      "audit_id": "cls-culprits-insight",
+      "label": "ARCHIE proposal",
+      "applied": false,
+      "file": "src/app/layout.tsx",
+      "change": "Same nodes as layout-shifts. Footer is the larger culprit. Do not patch the footer component until the font fallback is tested on a phone width.",
+      "why": "The insight and the layout-shifts audit name the same move.",
+      "risk": "Editing the footer markup misses the font swap that moves it.",
+      "score": 0,
+      "display_value": null
+    },
+    {
+      "audit_id": "layout-shifts",
+      "label": "ARCHIE proposal",
+      "applied": false,
+      "file": "src/app/layout.tsx",
+      "change": "Two shifts: footer.no-print (about 0.244 of the score) and main#main. On a 412 px wide viewport the main box was about 8815 px tall and the footer started near y=9351. The build skips a size-adjusted fallback for Big Shoulders Stencil while font-display is swap. A founder-yes patch would give that display face a metric fallback so the footer does not jump, and would ask whether the home document should be that tall.",
+      "why": "CLS 0.285 is the metric that pulls mobile performance to 80. Desktop thresholds scored 100 on the same build.",
+      "risk": "A fallback metric that is wrong still shifts, and folding the home page hides a stamp.",
+      "score": 0,
+      "display_value": "2 layout shifts found"
+    },
+    {
+      "audit_id": "network-dependency-tree-insight",
+      "label": "ARCHIE proposal",
+      "applied": false,
+      "file": "src/app/layout.tsx",
+      "change": "The longest chain is the document, then the same font CSS, about 86 ms. No third-party origin was preconnected and none was a preconnect candidate. Do not add a preconnect.",
+      "why": "The chain is self-hosted font CSS, not a tracker.",
+      "risk": "A preconnect to a host the page does not call wastes a socket and looks like a tracker.",
+      "score": 0,
+      "display_value": null
+    },
+    {
+      "audit_id": "render-blocking-insight",
+      "label": "ARCHIE proposal",
+      "applied": false,
+      "file": "src/app/layout.tsx",
+      "change": "The blocking request is the generated CSS chunk 1rp-_8ph2hf0u.css (about 11 KiB, about 150 ms). That file starts with @font-face for Big Shoulders Stencil. Do not add another head asset. A founder-yes patch would cut unused font weights.",
+      "why": "The phone waits on the font CSS before first paint. Estimated savings are about 150 ms, not the whole 20 point gap.",
+      "risk": "Dropping a weight the nav uses changes the lockup.",
+      "score": 0,
+      "display_value": "Est savings of 150 ms"
+    },
+    {
+      "audit_id": "max-potential-fid",
+      "label": "ARCHIE proposal",
+      "applied": false,
+      "file": "UNKNOWN",
+      "change": "Measured 330 ms (score 0.29). No item URL. Leave it as a trace gap, not a patch.",
+      "why": "This audit is recorded. It is not proof of a specific function.",
+      "risk": "Inventing a handler to defer would be a fake fix.",
+      "score": 0.29,
+      "display_value": "330 ms"
+    },
+    {
+      "audit_id": "cumulative-layout-shift",
+      "label": "ARCHIE proposal",
+      "applied": false,
+      "file": "src/app/layout.tsx",
+      "change": "Measured CLS 0.285 (score 0.42). With LCP 0.9 s, FCP 0.9 s, and Speed Index 1.0 s all at score 1, this metric plus total blocking time is the mobile 80. No source edit in this wave.",
+      "why": "Lighthouse weights CLS at 25 percent. 0.285 is a large miss. 0.10 + 0.10 + 0.25 + 0.30*0.81 + 0.25*0.42 is about 0.80.",
+      "risk": "Treating a green LCP as the bug would send the patch at the wrong node.",
+      "score": 0.42,
+      "display_value": "0.285"
+    },
+    {
+      "audit_id": "legacy-javascript-insight",
+      "label": "ARCHIE proposal",
+      "applied": false,
+      "file": "served chunk 05tem0visqf24.js",
+      "change": "Same framework chunk, about 14 KiB of legacy transforms. Do not add a browserslist in this wave. A later founder-yes patch would inspect that chunk before any compile target change.",
+      "why": "Legacy bytes sit in the React runtime chunk, not in a page the owner reads.",
+      "risk": "A newer target can drop an older waiting-room phone.",
+      "score": 0.5,
+      "display_value": "Est savings of 14 KiB"
+    },
+    {
+      "audit_id": "unused-javascript",
+      "label": "ARCHIE proposal",
+      "applied": false,
+      "file": "served chunk 05tem0visqf24.js",
+      "change": "Do not delete product features for this audit. The mobile trace names one script, transferred about 71 KiB with about 26 KiB unused. The on-disk chunk contains react-dom and does not contain the string tesseract. Leave the app code frozen.",
+      "why": "26 KiB is not the mobile 80. LCP, FCP, and Speed Index scored 1. The weighted miss is CLS plus some total blocking time.",
+      "risk": "Chasing a framework chunk can break hydration for a few KiB.",
+      "score": 0.5,
+      "display_value": "Est savings of 26 KiB"
+    },
+    {
+      "audit_id": "total-blocking-time",
+      "label": "ARCHIE proposal",
+      "applied": false,
+      "file": "UNKNOWN",
+      "change": "Measured 280 ms (score 0.81). The audit items did not name a long task URL. Do not blame a component that was not in the trace.",
+      "why": "Total blocking time is the other weighted miss, about 30 percent of the score. 280 ms is real and smaller than the CLS miss.",
+      "risk": "A guessed split of Ask or GarageBay can break the demo for a task we did not see.",
+      "score": 0.81,
+      "display_value": "280 ms"
+    },
+    {
+      "audit_id": "interactive",
+      "label": "ARCHIE proposal",
+      "applied": false,
+      "file": "UNKNOWN",
+      "change": "Time to interactive 3.9 s (score 0.88). No item named a file. Do not add a client island and do not remove one without a trace.",
+      "why": "TTI moves with main-thread quiet time. It is not the 20 point gap by itself.",
+      "risk": "Hiding GarageBay hides the VIN field, which is the product.",
+      "score": 0.88,
+      "display_value": "3.9 s"
+    }
+  ]
+}
