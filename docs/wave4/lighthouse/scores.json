@@ -1,0 +1,17 @@
+{
+  "measured": true,
+  "url": "http://127.0.0.1:34026/",
+  "mobile": {
+    "performance": 80,
+    "accessibility": 95,
+    "best-practices": 100,
+    "seo": 100
+  },
+  "desktop": {
+    "performance": 100,
+    "accessibility": 95,
+    "best-practices": 100,
+    "seo": 100
+  },
+  "font_resolve_error": false
+}
