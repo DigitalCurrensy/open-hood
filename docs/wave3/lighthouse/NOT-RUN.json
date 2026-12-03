@@ -1,0 +1,7 @@
+{
+  "repo": "open-hood",
+  "status": "NOT RUN",
+  "reason": "next build did not finish within 180s (timeout exit 124) during Creating an optimized production build.",
+  "native_client": "apps/native",
+  "scores": null
+}
