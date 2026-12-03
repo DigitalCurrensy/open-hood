@@ -1,0 +1,8 @@
+{
+  "schema": "dci-console.app-status.v0",
+  "app": "HOOD",
+  "repo": "open-hood",
+  "status": "unread",
+  "read_only": true,
+  "fail_closed": true
+}
