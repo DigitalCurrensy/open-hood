@@ -1,0 +1,50 @@
+{
+  "form_factor": "desktop",
+  "category_score": 100,
+  "audits": [
+    {
+      "id": "network-dependency-tree-insight",
+      "title": "Network dependency tree",
+      "score": 0,
+      "weight": 0,
+      "group": "insights",
+      "displayValue": null,
+      "numericValue": null,
+      "numericUnit": null,
+      "nodes": []
+    },
+    {
+      "id": "legacy-javascript-insight",
+      "title": "Legacy JavaScript",
+      "score": 0.5,
+      "weight": 0,
+      "group": "insights",
+      "displayValue": "Est savings of 14 KiB",
+      "numericValue": 14051,
+      "numericUnit": "byte",
+      "nodes": []
+    },
+    {
+      "id": "render-blocking-insight",
+      "title": "Render-blocking requests",
+      "score": 0.5,
+      "weight": 0,
+      "group": "insights",
+      "displayValue": "Est savings of 20 ms",
+      "numericValue": 19,
+      "numericUnit": "millisecond",
+      "nodes": []
+    },
+    {
+      "id": "unused-javascript",
+      "title": "Reduce unused JavaScript",
+      "score": 0.5,
+      "weight": 0,
+      "group": "diagnostics",
+      "displayValue": "Est savings of 26 KiB",
+      "numericValue": 0,
+      "numericUnit": "millisecond",
+      "nodes": []
+    }
+  ]
+}

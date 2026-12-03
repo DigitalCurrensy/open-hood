@@ -1,0 +1,65 @@
+{
+  "measured": true,
+  "url": "http://127.0.0.1:34026/",
+  "measured_at": "2026-12-03T22:08:08.328Z",
+  "main_sha": "dc826cc808894daa16bba88a642dd1937bbc53b5",
+  "node": "v22.23.3",
+  "lighthouse_version": "13.7.0",
+  "chrome_path": "/opt/pw-browsers/chromium_headless_shell-1248/chrome-headless-shell-linux64/chrome-headless-shell",
+  "tools": {
+    "lighthouse": "Apache-2.0",
+    "chrome_for_testing": "BSD-3-Clause"
+  },
+  "mobile": {
+    "performance": 80,
+    "accessibility": 95,
+    "best-practices": 100,
+    "seo": 100
+  },
+  "desktop": {
+    "performance": 100,
+    "accessibility": 95,
+    "best-practices": 100,
+    "seo": 100
+  },
+  "wave4_compare": {
+    "source": "docs/wave4/lighthouse/scores.json on draft PR 27 head 47bf79199226b0cac8428811b7ffca6ee3c95b55",
+    "note": "Compare only. Do not force a match. That file is not edited by this wave.",
+    "mobile": {
+      "performance": 80,
+      "accessibility": 95,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "desktop": {
+      "performance": 100,
+      "accessibility": 95,
+      "best-practices": 100,
+      "seo": 100
+    }
+  },
+  "performance_audit_ids_mobile": [
+    "cls-culprits-insight",
+    "layout-shifts",
+    "network-dependency-tree-insight",
+    "render-blocking-insight",
+    "max-potential-fid",
+    "cumulative-layout-shift",
+    "legacy-javascript-insight",
+    "unused-javascript",
+    "total-blocking-time",
+    "interactive"
+  ],
+  "performance_audit_ids_desktop": [
+    "network-dependency-tree-insight",
+    "legacy-javascript-insight",
+    "render-blocking-insight",
+    "unused-javascript"
+  ],
+  "accessibility_audit_ids_mobile": [
+    "label",
+    "label-content-name-mismatch"
+  ],
+  "font_resolve_error": false,
+  "source_freeze": "Do not fix. Founder said leave open-hood alone. No source edit."
+}
