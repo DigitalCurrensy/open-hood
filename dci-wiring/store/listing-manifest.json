@@ -1,0 +1,9 @@
+{
+  "schema": "dci-apps.listing.v0",
+  "name": "HOOD",
+  "repo": "open-hood",
+  "price_cents": null,
+  "price_reason": "FOUNDER_FILL",
+  "receipt_hook": "dci-wiring/store/receipt-hook.mjs",
+  "submit": false
+}
