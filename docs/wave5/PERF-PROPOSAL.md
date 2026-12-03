@@ -1,0 +1,22 @@
+# Open Hood wave 5 performance proposal
+
+ARCHIE proposal. Not a founder decision. Not applied.
+
+Founder quote from wave 4 draft #27: Do not fix. Founder said leave open-hood alone. No source edit.
+
+Product source stays frozen. This file does not change `src/`, `app/`, `apps/`, `public/`, `next.config.ts`, or `package.json`.
+
+| Audit id | Score | File | Change | Why | Risk |
+| --- | --- | --- | --- | --- | --- |
+| cls-culprits-insight | 0 | src/app/layout.tsx | Same nodes as layout-shifts. Footer is the larger culprit. Do not patch the footer component until the font fallback is tested on a phone width. | The insight and the layout-shifts audit name the same move. | Editing the footer markup misses the font swap that moves it. |
+| layout-shifts | 0 | src/app/layout.tsx | Two shifts: footer.no-print (about 0.244 of the score) and main#main. On a 412 px wide viewport the main box was about 8815 px tall and the footer started near y=9351. The build skips a size-adjusted fallback for Big Shoulders Stencil while font-display is swap. A founder-yes patch would give that display face a metric fallback so the footer does not jump, and would ask whether the home document should be that tall. | CLS 0.285 is the metric that pulls mobile performance to 80. Desktop thresholds scored 100 on the same build. | A fallback metric that is wrong still shifts, and folding the home page hides a stamp. |
+| network-dependency-tree-insight | 0 | src/app/layout.tsx | The longest chain is the document, then the same font CSS, about 86 ms. No third-party origin was preconnected and none was a preconnect candidate. Do not add a preconnect. | The chain is self-hosted font CSS, not a tracker. | A preconnect to a host the page does not call wastes a socket and looks like a tracker. |
+| render-blocking-insight | 0 | src/app/layout.tsx | The blocking request is the generated CSS chunk 1rp-_8ph2hf0u.css (about 11 KiB, about 150 ms). That file starts with @font-face for Big Shoulders Stencil. Do not add another head asset. A founder-yes patch would cut unused font weights. | The phone waits on the font CSS before first paint. Estimated savings are about 150 ms, not the whole 20 point gap. | Dropping a weight the nav uses changes the lockup. |
+| max-potential-fid | 0.29 | UNKNOWN | Measured 330 ms (score 0.29). No item URL. Leave it as a trace gap, not a patch. | This audit is recorded. It is not proof of a specific function. | Inventing a handler to defer would be a fake fix. |
+| cumulative-layout-shift | 0.42 | src/app/layout.tsx | Measured CLS 0.285 (score 0.42). With LCP 0.9 s, FCP 0.9 s, and Speed Index 1.0 s all at score 1, this metric plus total blocking time is the mobile 80. No source edit in this wave. | Lighthouse weights CLS at 25 percent. 0.285 is a large miss. 0.10 + 0.10 + 0.25 + 0.30*0.81 + 0.25*0.42 is about 0.80. | Treating a green LCP as the bug would send the patch at the wrong node. |
+| legacy-javascript-insight | 0.5 | served chunk 05tem0visqf24.js | Same framework chunk, about 14 KiB of legacy transforms. Do not add a browserslist in this wave. A later founder-yes patch would inspect that chunk before any compile target change. | Legacy bytes sit in the React runtime chunk, not in a page the owner reads. | A newer target can drop an older waiting-room phone. |
+| unused-javascript | 0.5 | served chunk 05tem0visqf24.js | Do not delete product features for this audit. The mobile trace names one script, transferred about 71 KiB with about 26 KiB unused. The on-disk chunk contains react-dom and does not contain the string tesseract. Leave the app code frozen. | 26 KiB is not the mobile 80. LCP, FCP, and Speed Index scored 1. The weighted miss is CLS plus some total blocking time. | Chasing a framework chunk can break hydration for a few KiB. |
+| total-blocking-time | 0.81 | UNKNOWN | Measured 280 ms (score 0.81). The audit items did not name a long task URL. Do not blame a component that was not in the trace. | Total blocking time is the other weighted miss, about 30 percent of the score. 280 ms is real and smaller than the CLS miss. | A guessed split of Ask or GarageBay can break the demo for a task we did not see. |
+| interactive | 0.88 | UNKNOWN | Time to interactive 3.9 s (score 0.88). No item named a file. Do not add a client island and do not remove one without a trace. | TTI moves with main-thread quiet time. It is not the 20 point gap by itself. | Hiding GarageBay hides the VIN field, which is the product. |
+
+Waiting on founder: yes or no before any row is applied.
